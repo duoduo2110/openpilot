@@ -12,6 +12,9 @@ fi
 
 export STAGING_ROOT="/data/safe_staging"
 
+# C3XL has no usable cabin camera. Match MR.ONE: never probe the driver camera.
+export DISABLE_DRIVER=1
+
 # Boot images follow the explicit physical profile, never a branch label.
 profile_value="${SUNNYPILOT_HARDWARE_PROFILE:-}"
 profile_file="${SUNNYPILOT_HARDWARE_PROFILE_FILE:-/data/hardware_profile}"
