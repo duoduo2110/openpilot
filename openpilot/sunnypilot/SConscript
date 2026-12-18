@@ -1,0 +1,1 @@
+SConscript(['selfdrive/controls/lib/longitudinal_backends/legacy_mpc/SConscript'])
