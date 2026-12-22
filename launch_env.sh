@@ -34,6 +34,14 @@ if [ "$profile_value" = "c3xl" ]; then
 elif [ -r "${SUNNYPILOT_HARDWARE_MODEL_FILE:-/sys/firmware/devicetree/base/model}" ] && \
      [ "$(tr -d '\000' < "${SUNNYPILOT_HARDWARE_MODEL_FILE:-/sys/firmware/devicetree/base/model}")" = "comma tici" ]; then
   export AGNOS_MANIFEST_FILE="openpilot/common/hardware/comma/agnos-c3.json"
+  # Keep known C3 systems, including c3-zp and c3-dev, rather than cross-flashing.
+  if [ -r /VERSION ]; then
+    case "$(< /VERSION)" in
+      19.7) export AGNOS_VERSION="19.7" ;;
+      19.9) export AGNOS_VERSION="19.9" ;;
+      20.2-c3xl) export AGNOS_VERSION="20.2-c3xl" ;;
+    esac
+  fi
 fi
 
 SP_SOURCE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
