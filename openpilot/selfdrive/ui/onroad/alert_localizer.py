@@ -2,6 +2,8 @@
 
 import re
 
+from openpilot.system.ui.lib.multilang import multilang, tr
+
 _ZH_CHS_EXACT = {
   "Adaptive Cruise Disabled": "自适应巡航已禁用",
   "Auto adjusting to last speed limit": "正在自动调整至上个限速值",
@@ -219,7 +221,7 @@ def _localize_zh_chs(alert_type: str, text: str) -> str:
     return f"油门: {match.group(1)}%，转向: {match.group(2)}%"
   if match := _MINUTES_LEFT_RE.fullmatch(text):
     return f"剩余 {match.group(1)} 分钟"
-  return _ZH_CHS_EXACT.get(text, text)
+  return _ZH_CHS_EXACT.get(text, tr(text))
 
 
 def localize_alert_text(alert_type: str, text1: str, text2: str, language: str) -> tuple[str, str]:
@@ -232,5 +234,5 @@ def localized_alert_characters(language: str) -> set[str]:
   """Return every fixed glyph the alert adapter can emit for the active language."""
   if language != "zh-CHS":
     return set()
-  translations = (*_ZH_CHS_EXACT.values(), *_ZH_CHS_CONTEXT.values(), _ZH_CHS_DYNAMIC_TEXT)
+  translations = (*_ZH_CHS_EXACT.values(), *_ZH_CHS_CONTEXT.values(), _ZH_CHS_DYNAMIC_TEXT, *multilang._translations.values())
   return set().union(*map(set, translations))

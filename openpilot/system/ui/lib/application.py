@@ -22,6 +22,34 @@ from openpilot.system.ui.lib.multilang import FONT_FALLBACK_LANGUAGES, TRANSLATI
 from openpilot.system.ui.lib.font_characters import fallback_font_characters
 from openpilot.common.realtime import Ratekeeper
 
+
+def _install_raylib_compat() -> None:
+  """Bridge helpers absent from the C3 raylib_nb build."""
+  import random
+
+  if not hasattr(rl, "get_random_value"):
+    vars(rl)["get_random_value"] = lambda minimum, maximum: random.randint(minimum, maximum)
+  if not hasattr(rl, "draw_circle_lines"):
+    vars(rl)["draw_circle_lines"] = lambda x, y, radius, color: rl.draw_ring(
+      rl.Vector2(x, y), max(0, radius - 1), radius, 0, 360, 32, color)
+  if not hasattr(rl, "draw_triangle"):
+    vars(rl)["draw_triangle"] = lambda v1, v2, v3, color: rl.draw_triangle_fan([v1, v2, v3], 3, color)
+  if not hasattr(rl, "color_alpha"):
+    def color_alpha(color, alpha):
+      return rl.Color(color.r, color.g, color.b, max(0, min(255, int(color.a * alpha))))
+    vars(rl)["color_alpha"] = color_alpha
+  if not hasattr(rl, "get_mouse_x"):
+    vars(rl)["get_mouse_x"] = lambda: rl.get_mouse_position().x
+  if not hasattr(rl, "get_mouse_y"):
+    vars(rl)["get_mouse_y"] = lambda: rl.get_mouse_position().y
+  if not hasattr(rl, "draw_text_pro"):
+    # raylib_nb on C3 has no rotated text helper; keep the label visible.
+    vars(rl)["draw_text_pro"] = lambda font, text, position, origin, rotation, font_size, spacing, tint: \
+      rl.draw_text_ex(font, text, position, font_size, spacing, tint)
+
+
+_install_raylib_compat()
+
 if TYPE_CHECKING:
   from openpilot.system.ui.widgets import Widget
 

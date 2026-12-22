@@ -226,7 +226,7 @@ def make_texture(data: str, inverted: bool = False) -> rl.Texture:
   """Render a URL as the RGBA QR texture used by the UI. The texture upload
   copies the pixels, so the intermediate image/array don't need to outlive it."""
   raw = data.encode()
-  for version in range(1, 21):
+  for version in range(1, 41):
     count_bits = 8 if version <= 9 else 16
     if 4 + count_bits + len(raw) * 8 <= _capacity(version) * 8:
       break

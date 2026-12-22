@@ -129,7 +129,7 @@ class TeslaPlannerSettingsLayout(Widget):
     self.profile.action_item.set_enabled(not self.tuning_error)
     self.status_description = self.tuning_error or tuning_notice(self._backend())
     self.status.set_title(tr("配置无效，原值已保留") if self.tuning_error else tr("Official部分参数为近似调节"))
-    self.status.set_description(self.status_description)
+    self.status.set_description(tr(self.status_description))
     self.status.show_description(True)
     self.status.set_visible(bool(self.status_description))
     self.tn_accel_enabled.set_visible(tn)
