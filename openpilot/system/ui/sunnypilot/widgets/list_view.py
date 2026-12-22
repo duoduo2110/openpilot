@@ -208,7 +208,7 @@ class ListItemSP(ListItem):
   def __init__(self, title: str | Callable[[], str] = "", icon: str | None = None, description: str | Callable[[], str] | None = None,
                description_visible: bool = False, callback: Callable | None = None,
                action_item: ItemAction | None = None, inline: bool = True, title_color: rl.Color = style.ITEM_TEXT_COLOR):
-    ListItem.__init__(self, title, icon, description, description_visible, callback, action_item)
+    ListItem.__init__(self, title, icon, description, description_visible, callback, action_item=action_item)
     self.title_color = title_color
     self.inline = inline
     if not self.inline:
