@@ -70,7 +70,7 @@ class TreeItemWidget(Button):
 
   def _handle_mouse_release(self, mouse_pos):
     star_rect = rl.Rectangle(self._rect.x + self._rect.width - 90 - 40, self._rect.y + self._rect.height / 2 - 40, 80, 80)
-    if not self.is_folder and self._favorite_callback and rl.check_collision_point_rec(mouse_pos, star_rect):
+    if not self.is_folder and self._favorite_callback and rl.check_collision_point_rec(rl.Vector2(mouse_pos.x, mouse_pos.y), star_rect):
       self._favorite_callback()
       return True
     return super()._handle_mouse_release(mouse_pos)
@@ -278,14 +278,14 @@ class TreeOptionDialog(MultiOptionDialog):
     self.select_button.render(select_rect)
 
   def _handle_mouse_press(self, mouse_pos):
-    if self._search_rect and rl.check_collision_point_rec(mouse_pos, self._search_rect):
+    if self._search_rect and rl.check_collision_point_rec(rl.Vector2(mouse_pos.x, mouse_pos.y), self._search_rect):
       self._search_pressed = True
       return True
     return super()._handle_mouse_press(mouse_pos)
 
   def _handle_mouse_release(self, mouse_pos):
     clicked_search = False
-    if self._search_rect and rl.check_collision_point_rec(mouse_pos, self._search_rect):
+    if self._search_rect and rl.check_collision_point_rec(rl.Vector2(mouse_pos.x, mouse_pos.y), self._search_rect):
       clicked_search = self._search_pressed
 
     self._search_pressed = False

@@ -38,8 +38,10 @@ class BluetoothManager:
     return open_dbus_connection(bus="SYSTEM")
 
   def refresh(self) -> BluetoothState:
-    objects = self._bus.send_and_get_reply(new_method_call(
-      DBusAddress("/", bus_name=BLUEZ, interface="org.freedesktop.DBus.ObjectManager"), "GetManagedObjects"), timeout=10).body[0]
+    reply = self._bus.send_and_get_reply(new_method_call(
+      DBusAddress("/", bus_name=BLUEZ, interface="org.freedesktop.DBus.ObjectManager"), "GetManagedObjects"), timeout=10)
+    # When BlueZ is unavailable the bus may return an error string instead of an object map.
+    objects = reply.body[0] if reply.body and isinstance(reply.body[0], dict) else {}
     adapters = sorted(path for path, interfaces in objects.items() if ADAPTER in interfaces)
     if not adapters:
       self._adapter_path = ""
